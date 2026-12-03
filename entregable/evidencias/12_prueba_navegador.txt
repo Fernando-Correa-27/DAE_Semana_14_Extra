@@ -1,0 +1,15 @@
+﻿Paso 9 - compra completa en el navegador (Chrome, Playwright, 1280x900)
+=======================================================================
+Escenario A: se agrega Mouse inalámbrico M3 desde el catálogo y Monitor 24 pulgadas
+desde el detalle. Carrito: Subtotal S/ 658.00, Envío Gratis, Total provisional S/ 658.00.
+Paso 1 con nombre "A": error "Escribe tu nombre (mínimo 3 letras)." y no avanza.
+Paso 2 con una opción inválida "efectivo" añadida desde la consola: error
+"Elige un medio de pago." y no avanza.
+Atrás desde pago a datos y desde resumen a pago: nombre "Ana Torres" y correo
+"ana@example.com" siguen escritos.
+Pago: "Pedido PED-0001 creado", "Total cobrado: S/ 658.00",
+1 x Mouse inalámbrico M3 (S/ 59.00) y 1 x Monitor 24 pulgadas (S/ 599.00).
+
+Escenario B: se agrega Parlante portátil (stock 1) y se escribe a mano cantidad 5
+en el carrito. Total provisional S/ 550.00. Al pagar, el servidor responde:
+"No se pudo crear el pedido: Pedido inválido (stock)" y se queda en el resumen.
