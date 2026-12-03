@@ -1,0 +1,19 @@
+﻿Estado inicial del laboratorio (Node 22.23.5, npm install ejecutado)
+============================================================
+node -v : v22.23.5 (el Node 26 instalado en el equipo no es compatible con jsdom/localStorage de este proyecto)
+npm test: 18 pasan, 80 fallan de 98.
+
+Pasan/fallan por archivo:
+- src/test/App.test.jsx: 2 pasan, 2 fallan
+- src/test/Catalog.test.jsx: 2 pasan, 5 fallan
+- src/test/Checkout.test.jsx: 1 pasa, 6 fallan
+- src/test/cli.test.js: 1 pasa, 5 fallan
+- src/test/createOrder.test.js: 2 pasan, 10 fallan
+- src/test/filterProducts.test.js: 3 pasan, 7 fallan
+- src/test/orderTotal.test.js: 2 pasan, 7 fallan
+- src/test/useCheckout.test.jsx: 4 pasan, 14 fallan
+- src/test/validateOrder.test.js: 1 pasa, 24 fallan
+
+Síntomas en el navegador: la tienda se dibuja con 8 productos; el buscador no filtra
+(8 productos con "mouse"); el carrito muestra Subtotal S/ 0.00, Envío Gratis y Total
+provisional S/ 0.00; el checkout se queda en el paso 1 aunque se pulse Continuar.
