@@ -1,20 +1,33 @@
+import { orderTotal } from "./orderTotal.js";
+import { validateOrder } from "./validateOrder.js";
+
 let counter = 0;
 
 export async function createOrder(payload, catalog) {
-  // El formulario del checkout ya validó los datos antes de llegar aquí.
+  const errors = validateOrder(payload, catalog);
+  if (errors.length > 0) {
+    throw Object.assign(new Error("Pedido inválido"), { errors });
+  }
+
+  const { subtotal, shipping, total } = orderTotal(payload.lines, catalog);
   counter += 1;
-  const lines = payload.lines.map((line) => {
-    const product = catalog.find((p) => p.id === line.productId);
-    return { productId: line.productId, name: product?.name, qty: line.qty, unitPrice: line.price ?? product?.price };
-  });
+
   return {
     id: `PED-${String(counter).padStart(4, "0")}`,
     status: "creado",
     customer: { ...payload.customer },
-    payment: { method: payload.payment?.method },
-    lines,
-    subtotal: payload.total,
-    shipping: 0,
-    total: payload.total,
+    payment: { method: payload.payment.method },
+    lines: payload.lines.map((line) => {
+      const product = catalog.find((p) => p.id === line.productId);
+      return {
+        productId: line.productId,
+        name: product.name,
+        qty: line.qty,
+        unitPrice: product.price,
+      };
+    }),
+    subtotal,
+    shipping,
+    total,
   };
 }
