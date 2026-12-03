@@ -1,22 +1,56 @@
 export const PAYMENT_METHODS = ["card", "yape"];
 
-// TODO (parte 2): validar un pedido COMPLETO y devolver TODOS los errores, cada uno como { field, code }.
-// Es la validación del SERVIDOR: el formulario puede repetirla para ayudar, pero esta es la que cuenta.
-//
-//   order = { customer: { name, email, phone, address }, lines: [{ productId, qty, price }], payment: { method } }
-//
-//   field "name"        code "nombre"     el nombre, recortado, tiene al menos 3 letras
-//   field "email"       code "email"      forma usuario@dominio.ext, sin espacios
-//   field "phone"       code "telefono"   9 dígitos y empieza con 9
-//   field "address"     code "direccion"  al menos 5 caracteres
-//   field "lines"       code "vacio"      el pedido tiene al menos una línea
-//   field "lines[i]"    code "producto"   el producto existe en el catálogo
-//                       code "cantidad"   qty es un ENTERO mayor o igual que 1
-//                       code "stock"      qty no pasa de las existencias del producto
-//   field "payment"     code "pago"       el medio es uno de PAYMENT_METHODS
-//
-// Un pedido sin errores devuelve []. Un dato que no es texto (null, número) cuenta como inválido, no revienta.
-// Pista: las pruebas están en src/test/validateOrder.test.js.
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE = /^9\d{8}$/;
+
+const isText = (value) => typeof value === "string";
+
+// Server-side validation of a COMPLETE order. It returns every error as { field, code } and never throws for bad
+// data: a value that is not text is invalid, not a crash. The browser may repeat these checks to help, but this is
+// the validation that decides whether an order is created.
 export function validateOrder(order, catalog) {
-  return [];
+  const errors = [];
+  const customer = order?.customer ?? {};
+  const products = Array.isArray(catalog) ? catalog : [];
+
+  if (!isText(customer.name) || customer.name.trim().length < 3) {
+    errors.push({ field: "name", code: "nombre" });
+  }
+  if (!isText(customer.email) || !EMAIL.test(customer.email.trim())) {
+    errors.push({ field: "email", code: "email" });
+  }
+  if (!isText(customer.phone) || !PHONE.test(customer.phone.trim())) {
+    errors.push({ field: "phone", code: "telefono" });
+  }
+  if (!isText(customer.address) || customer.address.trim().length < 5) {
+    errors.push({ field: "address", code: "direccion" });
+  }
+
+  const lines = Array.isArray(order?.lines) ? order.lines : [];
+  if (lines.length === 0) {
+    errors.push({ field: "lines", code: "vacio" });
+  } else {
+    lines.forEach((line, index) => {
+      const product = products.find((p) => p.id === line?.productId);
+      if (!product) {
+        errors.push({ field: `lines[${index}]`, code: "producto" });
+        return;
+      }
+      const qty = line?.qty;
+      if (!Number.isInteger(qty) || qty < 1) {
+        errors.push({ field: `lines[${index}]`, code: "cantidad" });
+        return;
+      }
+      if (qty > product.stock) {
+        errors.push({ field: `lines[${index}]`, code: "stock" });
+      }
+    });
+  }
+
+  const method = order?.payment?.method;
+  if (!PAYMENT_METHODS.includes(method)) {
+    errors.push({ field: "payment", code: "pago" });
+  }
+
+  return errors;
 }
