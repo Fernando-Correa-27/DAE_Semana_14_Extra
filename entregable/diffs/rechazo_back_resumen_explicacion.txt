@@ -1,0 +1,6 @@
+﻿Diff rechazado: src/shop/useCheckout.js, funcion back()
+=======================================================
+El diff agrega una linea: si el paso actual es "resumen", vacia el formulario antes de volver a "pago".
+La compuerta lo ACEPTA (98/98 pruebas y 4/4 pedidos, codigo 0) porque ninguna prueba pulsa Atras desde el resumen.
+La pregunta 2 de AGENTS.md lo RECHAZA: lo escrito no sobrevive al cambiar de paso; al volver de resumen a pago
+el nombre, correo, telefono y direccion desaparecen. Se descarta el diff.

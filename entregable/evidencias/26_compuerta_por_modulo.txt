@@ -1,0 +1,76 @@
+﻿=== inicial (8afaebb) ===
+> dae-s14-tienda-revisada-por-pruebas@0.1.0 compuerta
+> node scripts/compuerta.mjs
+
+Compuerta: tus m├│dulos (origen team)
+  pruebas     pasan  18   fallan  80
+  pedidos     0 de 4 como se esperaba
+              ok.json: estado undefined; deb├¡a ser "creado"
+              email-malo.json: lo cre├│ (cobra undefined); deb├¡a rechazarlo
+              cantidad-mal.json: lo cre├│ (cobra undefined); deb├¡a rechazarlo
+              precio-alterado.json: estado undefined; deb├¡a ser "creado"
+  veredicto   RECHAZAR (c├│digo de salida 1)
+LASTEXITCODE=1
+
+=== filterProducts (612945b) ===
+> dae-s14-tienda-revisada-por-pruebas@0.1.0 compuerta
+> node scripts/compuerta.mjs
+
+Compuerta: tus m├│dulos (origen team)
+  pruebas     pasan  30   fallan  68
+  pedidos     0 de 4 como se esperaba
+              ok.json: estado undefined; deb├¡a ser "creado"
+              email-malo.json: lo cre├│ (cobra undefined); deb├¡a rechazarlo
+              cantidad-mal.json: lo cre├│ (cobra undefined); deb├¡a rechazarlo
+              precio-alterado.json: estado undefined; deb├¡a ser "creado"
+  veredicto   RECHAZAR (c├│digo de salida 1)
+LASTEXITCODE=1
+
+=== validateOrder (669456d) ===
+> dae-s14-tienda-revisada-por-pruebas@0.1.0 compuerta
+> node scripts/compuerta.mjs
+
+Compuerta: tus m├│dulos (origen team)
+  pruebas     pasan  57   fallan  41
+  pedidos     0 de 4 como se esperaba
+              ok.json: estado undefined; deb├¡a ser "creado"
+              email-malo.json: lo cre├│ (cobra undefined); deb├¡a rechazarlo
+              cantidad-mal.json: lo cre├│ (cobra undefined); deb├¡a rechazarlo
+              precio-alterado.json: estado undefined; deb├¡a ser "creado"
+  veredicto   RECHAZAR (c├│digo de salida 1)
+LASTEXITCODE=1
+
+=== orderTotal (f0c7589) ===
+> dae-s14-tienda-revisada-por-pruebas@0.1.0 compuerta
+> node scripts/compuerta.mjs
+
+Compuerta: tus m├│dulos (origen team)
+  pruebas     pasan  67   fallan  31
+  pedidos     0 de 4 como se esperaba
+              ok.json: estado undefined; deb├¡a ser "creado"
+              email-malo.json: lo cre├│ (cobra undefined); deb├¡a rechazarlo
+              cantidad-mal.json: lo cre├│ (cobra undefined); deb├¡a rechazarlo
+              precio-alterado.json: estado undefined; deb├¡a ser "creado"
+  veredicto   RECHAZAR (c├│digo de salida 1)
+LASTEXITCODE=1
+
+=== createOrder (889d3ad) ===
+> dae-s14-tienda-revisada-por-pruebas@0.1.0 compuerta
+> node scripts/compuerta.mjs
+
+Compuerta: tus m├│dulos (origen team)
+  pruebas     pasan  77   fallan  21
+  pedidos     4 de 4 como se esperaba
+  veredicto   RECHAZAR (c├│digo de salida 1)
+LASTEXITCODE=1
+
+=== useCheckout (d2aed3c) ===
+> dae-s14-tienda-revisada-por-pruebas@0.1.0 compuerta
+> node scripts/compuerta.mjs
+
+Compuerta: tus m├│dulos (origen team)
+  pruebas     pasan  98   fallan   0
+  pedidos     4 de 4 como se esperaba
+  veredicto   ACEPTAR (c├│digo de salida 0)
+LASTEXITCODE=0
+
