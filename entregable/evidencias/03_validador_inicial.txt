@@ -1,0 +1,16 @@
+﻿Paso 4 - validador sin pantalla con los modulos aun sin implementar (validateOrder y orderTotal son TODO)
+=====================================================================================================
+Comando: npm run validar -- pedidos/ok.json
+Salida:
+OK pedido válido: 1 línea(s), total S/ 0.00 (envío S/ 0.00)
+LASTEXITCODE=0
+
+Comando: npm run validar -- pedidos/email-malo.json
+Salida:
+OK pedido válido: 1 línea(s), total S/ 0.00 (envío S/ 0.00)
+LASTEXITCODE=0
+
+Interpretación: 0 = pedido válido; 1 = pedido inválido; 2 = no se pudo decidir
+(uso incorrecto, archivo ilegible o error interno al calcular el total).
+El correo malo se da por bueno porque validateOrder todavia devuelve [] y no revisa
+ningun campo; orderTotal tambien devuelve ceros.
